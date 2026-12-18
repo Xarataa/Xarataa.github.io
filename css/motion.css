@@ -1,0 +1,51 @@
+/* Shared motion kit for the mockups */
+:root {
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1, 1.077 30.6%, 1.019 35.9%, .991 39.6%, .977 42.9%, .973 46.1%, .98 52.4%, 1.001 66.5%, 1.004 74.1%, 1);
+  --bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --out: cubic-bezier(.16, 1, .3, 1);
+}
+@supports not (transition-timing-function: linear(0, 1)) { :root { --spring: var(--bounce); } }
+
+/* buttons: magnetic hover, press squash, bounce back, ripple */
+.btn { position: relative; overflow: hidden; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(var(--s, 1));
+  transition: transform .6s var(--spring), background-color .3s, color .3s, box-shadow .4s var(--out); }
+.btn.is-down { --s: .92; transition: transform .12s var(--out); }
+.btn .ripple { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; background: currentColor; opacity: .22; transform: translate(-50%, -50%) scale(0); animation: ripple .7s var(--out) forwards; }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+.btn .arrow { display: inline-block; transition: transform .5s var(--spring); }
+.btn:hover .arrow { transform: translateX(4px) rotate(-45deg); }
+
+/* links: underline draws in from the left, leaves to the right */
+.ul { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat right 100% / 0 2px; transition: background-size .45s var(--out); padding-bottom: 2px; }
+.ul:hover, .ul:focus-visible { background-size: 100% 2px; background-position-x: left; }
+
+/* language switch: sliding knob with overshoot */
+.lang { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; border-radius: 99px; padding: 4px; font: inherit; }
+.lang button { position: relative; z-index: 1; font: inherit; font-weight: 700; font-size: 13px; letter-spacing: .02em; border: 0; background: none; color: inherit; padding: 7px 12px; border-radius: 99px; cursor: pointer; min-width: 44px; transition: color .3s; }
+.lang .knob { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 99px; transition: transform .6s var(--spring); }
+.lang[data-on="en"] .knob { transform: translateX(100%); }
+
+/* text swap when the language changes */
+[data-i18n] { transition: opacity .22s ease, filter .22s ease, transform .22s ease; }
+.swapping [data-i18n] { opacity: 0; filter: blur(6px); transform: translateY(6px); }
+img[data-img] { transition: opacity .3s ease, transform .5s var(--spring); }
+.swapping img[data-img] { opacity: 0; transform: scale(.96); }
+
+/* scroll reveals with a springy settle */
+[data-reveal] { opacity: 0; transform: translateY(40px) scale(.98); transition: opacity .7s var(--out), transform 1s var(--spring); transition-delay: calc(var(--i, 0) * 80ms); }
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* 3D tilt on pointer */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .7s var(--spring); transform-style: preserve-3d; }
+[data-tilt].tilting { transition: transform .12s linear; }
+
+/* scroll progress */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; transform-origin: 0 50%; transform: scaleX(0); z-index: 100; }
+
+.mock-note { position: fixed; left: 14px; bottom: 14px; z-index: 200; font: 600 12px/1.3 system-ui, sans-serif; padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,.82); color: #fff; max-width: 70vw; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
