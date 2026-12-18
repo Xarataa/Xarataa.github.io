@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giorgi Kharatishvili — web and mobile apps</title>
+<meta name="description" content="I build web and mobile apps for small businesses: a live fitness coaching app, a warehouse management system and a car rental platform.">
+<meta property="og:title" content="Giorgi Kharatishvili — web and mobile apps">
+<meta property="og:description" content="PockFit, a warehouse management system and a car rental platform: real products, built end to end.">
+<meta property="og:image" content="img/wms-manager.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --fg: #09090B;
+    --muted: #52525B;
+    --line: #18181B;
+    --soft: #E4E4E7;
+    --card: #FFFFFF;
+    --accent: #2563EB;
+    --accent-ink: #1D4ED8;
+    --accent-soft: #DBEAFE;
+    --space: clamp(20px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--space); }
+  .mono { font-family: "Space Grotesk", monospace; letter-spacing: .02em; }
+
+  /* top bar */
+  header.bar { border-bottom: 2px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  header.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 900; font-size: 18px; text-decoration: none; letter-spacing: -.01em; }
+  .logo span { color: var(--accent); }
+  nav.top { display: flex; gap: 4px; }
+  nav.top a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
+  nav.top a:hover { color: var(--accent); }
+  @media (max-width: 560px) { nav.top a.hide-sm { display: none; } }
+
+  /* hero */
+  .hero { padding: clamp(56px, 10vw, 120px) 0 clamp(48px, 8vw, 96px); border-bottom: 2px solid var(--line); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 2px solid var(--line); padding: 4px 10px; margin-bottom: 28px; }
+  .eyebrow b { color: var(--accent); }
+  h1 { font-size: clamp(40px, 7.4vw, 92px); line-height: 1.02; letter-spacing: -.035em; font-weight: 900; max-width: 14ch; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { margin-top: 28px; font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 58ch; }
+  .ctas { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid var(--line); transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+  .btn.primary { background: var(--fg); color: #fff; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+  .btn svg { width: 18px; height: 18px; }
+  .facts { margin-top: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--line); background: var(--card); }
+  .facts div { padding: 20px 22px; border-right: 2px solid var(--line); }
+  .facts div:last-child { border-right: 0; }
+  .facts strong { display: block; font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+  .facts span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:nth-child(2) { border-right: 0; }
+    .facts div:nth-child(-n+2) { border-bottom: 2px solid var(--line); }
+  }
+
+  /* section heads */
+  section { padding: clamp(64px, 9vw, 112px) 0; border-bottom: 2px solid var(--line); }
+  .head { display: grid; grid-template-columns: 120px 1fr; gap: 24px; margin-bottom: clamp(36px, 5vw, 56px); align-items: start; }
+  .head .num { font-size: 15px; font-weight: 700; padding-top: 14px; }
+  h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -.03em; font-weight: 900; }
+  .head p { color: var(--muted); margin-top: 12px; max-width: 60ch; }
+  @media (max-width: 760px) { .head { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* project */
+  .project { border: 2px solid var(--line); background: var(--card); margin-bottom: 40px; display: grid; grid-template-columns: 1.05fr 1fr; }
+  .project:last-child { margin-bottom: 0; }
+  .project .media { background: #F1F1F3; border-right: 2px solid var(--line); padding: clamp(20px, 3vw, 36px); display: flex; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
+  .project .body { padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; }
+  .tag { font-size: 13px; font-weight: 700; text-transform: uppercase; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .live { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent-ink); padding: 2px 8px; }
+  .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h3 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -.025em; line-height: 1.1; font-weight: 900; margin: 14px 0 12px; }
+  .project p { color: var(--muted); }
+  .points { list-style: none; margin: 22px 0; display: grid; gap: 10px; }
+  .points li { padding-left: 26px; position: relative; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 2px; background: var(--accent); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .stack span { font-size: 13px; border: 1.5px solid var(--line); padding: 3px 9px; font-weight: 500; }
+  .links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links .btn { min-height: 48px; padding: 0 18px; font-size: 15px; }
+
+  .phone { width: 31%; max-width: 190px; border: 2px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 6px 6px 0 var(--line); }
+  .phone:nth-child(2) { transform: translateY(-18px); }
+  .screen { border: 2px solid var(--line); background: #fff; box-shadow: 6px 6px 0 var(--line); }
+  .duo { position: relative; width: 100%; }
+  .duo .screen { width: 88%; }
+  .duo .phone { position: absolute; right: 0; bottom: -10px; width: 28%; transform: none; }
+  .single { width: 100%; }
+  .pair { position: relative; width: 100%; padding-bottom: 22%; }
+  .pair .screen { width: 82%; }
+  .pair .screen + .screen { position: absolute; right: 0; bottom: 0; width: 66%; }
+
+  @media (max-width: 900px) {
+    .project { grid-template-columns: 1fr; }
+    .project .media { border-right: 0; border-bottom: 2px solid var(--line); }
+  }
+
+  /* services */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--line); background: var(--card); }
+  .grid3 > div { padding: clamp(24px, 3vw, 36px); border-right: 2px solid var(--line); }
+  .grid3 > div:last-child { border-right: 0; }
+  .grid3 .icon { width: 44px; height: 44px; border: 2px solid var(--line); display: grid; place-items: center; margin-bottom: 20px; }
+  .grid3 .icon svg { width: 22px; height: 22px; }
+  .grid3 h4 { font-size: 21px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 8px; }
+  .grid3 p { color: var(--muted); font-size: 16px; }
+  @media (max-width: 860px) {
+    .grid3 { grid-template-columns: 1fr; }
+    .grid3 > div { border-right: 0; border-bottom: 2px solid var(--line); }
+    .grid3 > div:last-child { border-bottom: 0; }
+  }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); }
+  .about p + p { margin-top: 16px; }
+  .about .big { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: var(--fg); }
+  .about .muted { color: var(--muted); }
+  .tools { border: 2px solid var(--line); background: var(--card); }
+  .tools div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 14px 18px; border-bottom: 2px solid var(--line); font-size: 15px; }
+  .tools div:last-child { border-bottom: 0; }
+  .tools b { font-weight: 700; }
+  .tools span { color: var(--muted); }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .tools div { grid-template-columns: 1fr; gap: 2px; } }
+
+  /* contact */
+  .contact { background: var(--fg); color: #fff; border-bottom: 0; }
+  .contact h2 { max-width: 16ch; }
+  .contact p { color: #A1A1AA; margin-top: 16px; max-width: 52ch; }
+  .contact .btn { border-color: #fff; color: #fff; }
+  .contact .btn.primary { background: #fff; color: var(--fg); }
+  footer { background: var(--fg); color: #A1A1AA; font-size: 14px; border-top: 1px solid #27272A; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 24px; }
+
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">Giorgi<span>.</span></a>
+    <nav class="top" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services" class="hide-sm">Services</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow mono">Tbilisi, Georgia · <b>Open to work</b></div>
+      <h1>I build apps that <em>businesses run on.</em></h1>
+      <p class="lead">I'm Giorgi, a fitness coach turned product builder. I design, build and launch complete web and mobile apps: a live fitness platform with real payments, a warehouse system with 1,000+ automated tests, and a car rental site with face-matched licence checks.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#work">See my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/Xarataa" target="_blank" rel="noopener">GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <div class="facts">
+        <div><strong>3</strong><span>products, built end to end</span></div>
+        <div><strong>1</strong><span>live app with real payments</span></div>
+        <div><strong>1,187</strong><span>automated tests in the WMS</span></div>
+        <div><strong>3</strong><span>languages: Georgian, English, Russian</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num mono">01 / Work</div>
+        <div>
+          <h2>Selected projects</h2>
+          <p>Three real products, each taken from the idea to working software. The code for all three is on GitHub.</p>
+        </div>
+      </div>
+
+      <article class="project reveal">
+        <div class="media">
+          <img class="phone" src="img/pockfit-today.png" width="488" height="900" alt="PockFit Today screen with the day's workout" loading="lazy">
+          <img class="phone" src="img/pockfit-program.png" width="488" height="900" alt="PockFit program builder" loading="lazy">
+          <img class="phone" src="img/pockfit-food.png" width="488" height="900" alt="PockFit food log with calories and macros" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="tag mono"><span class="live">Live</span><span>Fitness · Web + iOS + Android</span></div>
+          <h3>PockFit</h3>
+          <p>A coaching platform for personal trainers and their clients. Coaches build programs and follow every client's workouts, food and progress; clients log everything in one app and chat with their coach.</p>
+          <ul class="points">
+            <li>Live at pockfit.ge with real users and real card payments</li>
+            <li>Program shop, subscriptions, barcode food scanner, push notifications</li>
+            <li>Row-level security on every database table; secrets only on the server</li>
+            <li>One codebase for the website and the iPhone and Android apps</li>
+          </ul>
+          <div class="stack mono"><span>React 19</span><span>TypeScript</span><span>Supabase</span><span>Postgres</span><span>Vercel</span><span>Capacitor</span><span>Tailwind</span></div>
+          <div class="links">
+            <a class="btn primary" href="https://www.pockfit.ge" target="_blank" rel="noopener">Open the app
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn" href="https://github.com/Xarataa/pockfit" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="media">
+          <div class="duo">
+            <img class="screen" src="img/wms-manager.jpg" width="800" height="500" alt="WMS manager dashboard: pickers on shift, order flow and alerts" loading="lazy">
+            <img class="phone" src="img/wms-picker.jpg" alt="WMS picker app on a phone showing order lines to pick" loading="lazy">
+          </div>
+        </div>
+        <div class="body">
+          <div class="tag mono"><span>Logistics · Phone app + desktop</span></div>
+          <h3>Warehouse management system</h3>
+          <p>Replaces paper pick sheets in a parts-and-oils warehouse. Orders arrive from the 1C accounting system, pickers collect them on a phone by scanning barcodes, and managers follow the whole floor from a desk.</p>
+          <ul class="points">
+            <li>942 backend and 245 frontend tests, run on every change</li>
+            <li>93 written business rules, each one traced into the code</li>
+            <li>Camera barcode scanning, safe picking when two people work at once</li>
+            <li>1C integration, Excel and PDF reports, Docker setup for production</li>
+          </ul>
+          <div class="stack mono"><span>Python</span><span>Django REST</span><span>Next.js 16</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span></div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/Xarataa/wms" target="_blank" rel="noopener">Code and docs
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="media">
+          <div class="pair">
+            <img class="screen" src="img/car-home.jpg" width="800" height="500" alt="Car rental home page with search" loading="lazy">
+            <img class="screen" src="img/car-detail.jpg" width="800" height="500" alt="Car page with price, booked dates and Rent button" loading="lazy">
+          </div>
+        </div>
+        <div class="body">
+          <div class="tag mono"><span>Marketplace · Web</span></div>
+          <h3>Car rental</h3>
+          <p>A rental site where only verified drivers can book. Renters confirm their email, check their licence with a live selfie, pick dates on a calendar, sign the contract and pay a small prepay online.</p>
+          <ul class="points">
+            <li>Licence check with face matching, then admin approval</li>
+            <li>Booking calendar with blocked dates and weekly discount</li>
+            <li>Pickup address and owner phone shown only after the prepay</li>
+            <li>Admin panel for licences, cars and bookings</li>
+          </ul>
+          <div class="stack mono"><span>Next.js 16</span><span>React 19</span><span>Prisma</span><span>TypeScript</span><span>face-api.js</span></div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/Xarataa/car-rental" target="_blank" rel="noopener">Code
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num mono">02 / Services</div>
+        <div>
+          <h2>What I can build for you</h2>
+          <p>For gyms, coaches and small businesses that want to look professional online and stop running on paper.</p>
+        </div>
+      </div>
+      <div class="grid3 reveal">
+        <div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18"/></svg></div>
+          <h4>Business websites</h4>
+          <p>A fast site that works on phones, in Georgian and English, with your prices, schedule and contact. Ready in days, not months.</p>
+        </div>
+        <div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h4>Booking and client apps</h4>
+          <p>Online booking, client accounts, payments and reminders, so your customers can sign up and pay without calling you.</p>
+        </div>
+        <div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h4>Internal tools</h4>
+          <p>Replace spreadsheets and paper with a simple app for your team: stock, orders, schedules and reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num mono">03 / About</div>
+        <div><h2>From coach to builder</h2></div>
+      </div>
+      <div class="about reveal">
+        <div>
+          <p class="big">I started building because I needed a better tool for my own coaching clients. That tool became PockFit, now a live product with real users.</p>
+          <p class="muted">Being a coach taught me to listen first. I talk to the people who will use the software, write down how their work really happens, and build around that, not around a template.</p>
+          <p class="muted">I work with modern tools and AI-assisted development, which lets me ship complete, tested products quickly: design, frontend, backend, database, payments and deployment.</p>
+        </div>
+        <div class="tools mono">
+          <div><b>Frontend</b><span>React, Next.js, TypeScript, Tailwind CSS</span></div>
+          <div><b>Backend</b><span>Python, Django REST, Node, Supabase</span></div>
+          <div><b>Data</b><span>PostgreSQL, SQLite, Prisma, row-level security</span></div>
+          <div><b>Mobile</b><span>Capacitor (iOS, Android), PWA</span></div>
+          <div><b>Shipping</b><span>Vercel, Docker, GitHub Actions</span></div>
+          <div><b>Languages</b><span>Georgian, English, Russian</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num mono">04 / Contact</div>
+        <div>
+          <h2>Have a project or a role in mind?</h2>
+          <p>I'm open to remote work and to freelance projects. Send me a message and I'll reply within a day.</p>
+        </div>
+      </div>
+      <div class="ctas reveal">
+        <a class="btn primary" href="https://github.com/Xarataa" target="_blank" rel="noopener">GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Giorgi Kharatishvili</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
